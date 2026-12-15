@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoDoctor broadcast</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8fbfe;--card:#fff;--ink:#0f2233;--mute:#4f6274;--line:#d6e3ef;--blue:#116ea7;--green:#15803d;--wa:#128c4a;--soft:#eef5fb;--wasoft:#e3f6e9;--navy:#0f2233}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:'Plus Jakarta Sans',Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 16px;font-weight:600}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+header{background:#fff;border-bottom:1px solid #e2eaf2}
+.nav{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nav img{height:50px}.pill{font-size:13px;color:#4a5c6a;border:1px solid #d3e0ec;border-radius:99px;padding:4px 12px;margin-left:10px}
+.ok{font-size:13px;font-weight:600;border-radius:99px;padding:4px 12px}
+.ok.d{background:#e3effa;color:#116ea7}
+.info{background:#e3f6e9;border-bottom:1px solid #bfe6cc;color:#14532d;font-size:15px}.info div{max-width:1240px;margin:0 auto;padding:10px 20px}.info code{background:#fff;border-radius:6px;padding:1px 6px}
+.ok.y{background:var(--wasoft);color:var(--green)}.ok.n{background:#fdecec;color:#a3261b}
+.hero{background:var(--soft)}
+.hd{max-width:1240px;margin:0 auto;padding:40px 20px 96px;display:grid;gap:16px}
+.eb{margin:0;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.hd h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.02em}
+.hd p.sub{margin:0;color:var(--mute);max-width:660px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:900px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stats b{display:block;font:800 28px/1.05 'Plus Jakarta Sans',sans-serif}.stats small{font-size:13px;color:var(--mute)}
+.stats .g b{color:var(--green)}.stats .r b{color:#a3261b}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main{max-width:1240px;margin:-60px auto 0;padding:0 20px 48px;display:grid;gap:20px;position:relative}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgb(12 58 92/.08)}
+.card h2{font-size:20px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.n{width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:start}
+.drop{border:2px dashed #9cc3e2;border-radius:16px;padding:22px;text-align:center;background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin:0}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:transparent}
+#tWa[aria-selected=true]{background:var(--wa);color:#fff}#tEm[aria-selected=true]{background:var(--blue);color:#fff}#tBo[aria-selected=true]{background:var(--navy);color:#fff}
+a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:0 16px;font-weight:600;text-decoration:none;background:#16314a;border:1px solid #2b4d6b;color:#fff}
+.sub2{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.sub2 small{font-size:12px;color:var(--mute)}
+button.now{min-height:38px;border-radius:99px;background:var(--navy);border-color:var(--navy);color:#fff;font-size:14px}
+.f{display:grid;gap:12px}
+textarea{min-height:150px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:34px;font-size:13px;border-radius:99px;background:var(--soft);padding:0 10px}
+.var{display:grid;grid-template-columns:70px 1fr 44px;gap:8px;align-items:center}
+.var b{font-family:ui-monospace,monospace;font-size:14px;color:var(--mute)}
+.sh{background:var(--navy);color:#fff;margin:-22px -22px 16px;padding:20px 22px;border-radius:20px 20px 0 0}
+.sh h2{color:#fff}.sh .note{color:#b9cbda}.sh label{color:#cfe0ee}
+.sh input{background:#16314a;border-color:#2b4d6b;color:#fff;max-width:110px}
+.sh button:not(.wa):not(.pri){background:#16314a;border-color:#2b4d6b;color:#fff}
+.prog{height:12px;border-radius:99px;background:#24405a;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:#4cc27a;width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);background:var(--soft)}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#eef1f4;color:var(--mute);white-space:nowrap}
+.st.sent{background:#e3effa;color:var(--blue)}.st.delivered,.st.read{background:var(--wasoft);color:var(--green)}
+.st.partly{background:#fff4dc;color:#7a4b00}
+.st.failed,.st.opted{background:#fdecec;color:#a3261b}
+.err{font-size:13px;color:#a3261b}
+.pv{background:#e3f6e9;border:1px solid #bfe6cc;border-radius:14px 14px 14px 4px;padding:12px 14px;white-space:pre-wrap;font-size:15px}.pv b{display:block;font-size:13px;color:var(--mute)}
+a.open{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}a.open.em{background:var(--blue)}
+.chk{width:20px;height:20px;accent-color:var(--green)}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.msg.on{opacity:1}
+</style>
+</head>
+<body data-wa="{{ wa_mode }}" data-em="{{ em_mode }}">
+<header><div class="nav"><div style="display:flex;align-items:center"><img src="/static/logo.png" alt="YoDoctor"><span class="pill">Broadcast</span></div>
+<div class="row" style="align-items:center"><span class="ok {{ 'y' if wa_mode=='api' else 'd' }}">WhatsApp: {{ 'automatic (API)' if wa_mode=='api' else 'your own WhatsApp' }}</span><span class="ok {{ 'y' if em_mode=='smtp' else 'd' }}">Email: {{ 'automatic (Gmail)' if em_mode=='smtp' else 'your mail app' }}</span></div></div></header>
+{% if wa_mode!='api' or em_mode!='smtp' %}<div class="info"><div><b>Real sending.</b> {% if wa_mode!='api' %}WhatsApp messages go from the WhatsApp signed in on this computer (WhatsApp Web or the app): each doctor's chat opens with the message typed in, and you press Send. {% endif %}{% if em_mode!='smtp' %}Emails open in your mail app one by one. {% endif %}Add your keys to <code>.env</code> to make {{ 'WhatsApp' if wa_mode!='api' else '' }}{{ ' and ' if wa_mode!='api' and em_mode!='smtp' else '' }}{{ 'email' if em_mode!='smtp' else '' }} fully automatic.</div></div>{% endif %}
+
+<section class="hero"><div class="hd">
+<p class="eb">Doctor outreach</p>
+<h1>Send one message to your whole list{{ ', automatically' if wa_mode=='api' else '' }}</h1>
+<p class="sub">{% if wa_mode=='api' %}Upload the Excel sheet, pick your approved WhatsApp template or write an email, test it on your own number, then send. Delivery and read status update live.{% else %}Upload the Excel sheet, write the message once, then send each doctor's personalised WhatsApp or email in one tap. Who you've sent to is saved as you go.{% endif %}</p>
+<div class="stats"><div><b id="sRows">0</b><small>contacts</small></div><div><b id="sTo">0</b><small id="sToL">WhatsApp numbers</small></div><div class="g"><b id="sDone">0</b><small>sent / delivered / read</small></div><div class="r"><b id="sFail">0</b><small>failed</small></div></div>
+</div></section>
+
+<main>
+<div class="grid">
+<section class="card">
+<h2><span class="n">1</span>Upload contacts</h2>
+<div class="drop"><p style="margin:0 0 10px;font-weight:600">.xlsx or .csv with name, phone and email columns</p>
+<input id="file" type="file" accept=".xlsx,.csv" style="max-width:320px;margin:0 auto;display:block"></div>
+<div id="mapBox" hidden>
+<div class="map">
+<div><label for="cName">Name column</label><select id="cName"></select></div>
+<div><label for="cPhone">Phone column</label><select id="cPhone"></select></div>
+<div><label for="cEmail">Email column</label><select id="cEmail"></select></div>
+<div><label for="cc">Country code</label><input id="cc" value="{{ cc }}" inputmode="numeric"></div>
+</div>
+<p class="note" id="fileNote" style="margin-top:10px"></p>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="n">2</span>Message</h2>
+<div class="tabs" role="tablist"><button id="tWa" role="tab" aria-selected="true" type="button">WhatsApp</button><button id="tEm" role="tab" aria-selected="false" type="button">Email</button><button id="tBo" role="tab" aria-selected="false" type="button">Both</button></div>
+<p class="note" id="bothNote" hidden style="margin:-4px 0 12px">Each doctor gets the WhatsApp message and the email together. Doctors with only a number or only an email get the one they have.</p>
+<div id="waBox" class="f">
+{% if wa_mode=='api' %}
+<p class="note">WhatsApp only allows a first message from a <b>template Meta has approved</b>. Write the template in WhatsApp Manager with variables like {{ '{{1}}' }}, then map each variable to a column here.</p>
+<div class="row"><div style="flex:2 1 200px"><label for="tpl">Template name</label><input id="tpl" placeholder="doctor_outreach_v1"></div>
+<div style="flex:1 1 110px"><label for="lang">Language code</label><input id="lang" value="en"></div></div>
+<div><label>Template variables</label><div id="vars" class="f" style="gap:8px"></div>
+<button type="button" id="addVar" style="margin-top:8px">+ Add variable</button></div>
+{% else %}
+<p class="note">Write the message once. <b>{Name}</b> and any other column fill in for each doctor. It sends from your own WhatsApp, so no Meta template is needed.</p>
+<div><label for="waMsg">WhatsApp message</label><textarea id="waMsg">Namaste Dr. {Name}, main [your name], YoDoctor se. Hum clinic ke liye app la rahe hain jisse patients ghar se token dekh ke aate hain aur shaam ki bheed kam hoti hai. 1 min mein dekhiye: [brochure link]. Theek lage toh bataiye, receptionist ko 10 min mein dikha denge. Call/WhatsApp: 93039 18152</textarea></div>
+<div><p class="note" style="margin-bottom:6px">Insert a column:</p><div class="chips" id="waChips"></div></div>
+<div class="pv" id="waPv"></div>
+{% endif %}
+</div>
+<div id="emBox" class="f" hidden>
+<div><label for="subj">Subject</label><input id="subj" value="Shorter queues at your clinic, YoDoctor"></div>
+<div><label for="body">Message</label><textarea id="body">Dear Dr. {Name},
+
+Thank you for your time. YoDoctor helps clinics let patients book from home, see their token live and come in on time, so the evening rush is easier on you and your staff.
+
+Here is a one-page overview: [brochure link]
+
+If it looks useful, reply and we'll show your receptionist in 10 minutes at your clinic.
+
+Regards,
+[Your name]
+YoDoctor | 93039 18152</textarea></div>
+<div><p class="note" style="margin-bottom:6px">Insert a column:</p><div class="chips" id="chips"></div></div>
+<div class="pv" id="emPv"></div>
+</div>
+<div class="row" id="testRow" style="margin-top:14px"><div style="flex:1 1 220px"><label for="testTo" id="testL">Send a test to your WhatsApp number</label><input id="testTo" placeholder="98100 12345"></div><button type="button" id="testBtn">Send test</button></div>
+</section>
+</div>
+
+<section class="card">
+<div class="sh">
+<h2><span class="n" style="background:var(--green)">3</span>Send</h2>
+<div class="row" style="justify-content:space-between">
+<div style="flex:1 1 260px"><strong id="pText">Upload a sheet to start</strong><div class="prog"><i id="pBar"></i></div><p class="note" id="sendNote"></p></div>
+<div class="row"><span id="autoCtl" class="row"><span><label for="limit">Batch size</label><input id="limit" type="number" min="1" value="25"></span>
+<button id="go" class="wa" type="button">Start sending</button><button id="stop" type="button">Stop</button><button id="retry" type="button">Retry failed</button></span><button id="nextBtn" class="wa" type="button" hidden>Open next unsent</button><a class="btn" href="/api/export">Export CSV</a><a class="btn" href="/api/contacts.vcf" title="Download all numbers as phone contacts, for a WhatsApp broadcast list">Export contacts (.vcf)</a></div>
+</div></div>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="tb"></tbody></table></div>
+</section>
+</main>
+<div class="msg" id="msg" role="status"></div>
+
+{% raw %}<script>
+{
+const $=id=>document.getElementById(id);
+const MODE={wa:document.body.dataset.wa,em:document.body.dataset.em};
+const isAuto=c=>MODE[c]==='api'||MODE[c]==='smtp';
+const chansOf=c=>c==='both'?['wa','em']:[c];
+const anyManual=c=>chansOf(c).some(x=>!isAuto(x)),anyAuto=c=>chansOf(c).some(isAuto);
+let ch='wa',st={cols:[],mapping:{},items:[]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=t=>{const m=$('msg');m.textContent=t;m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),3000)};
+const api=async(u,o={})=>{const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const val=id=>$(id)?$(id).value:'';
+let saved={};try{saved=JSON.parse(localStorage.getItem('ydapi')||'{}')}catch(e){}
+const keep=()=>{try{localStorage.setItem('ydapi',JSON.stringify({tpl:val('tpl'),lang:val('lang'),vars:vars(),subj:val('subj'),body:val('body'),wa:val('waMsg')}))}catch(e){}};
+for(const [k,id] of [['tpl','tpl'],['lang','lang'],['subj','subj'],['body','body'],['wa','waMsg']])if(saved[k]&&$(id))$(id).value=saved[k];
+let varCols=saved.vars||[''];
+
+const fill=(t,row)=>t.replace(/\{([^}]+)\}/g,(m,k)=>{if(k==='Name'&&st.mapping.name)return String(row[st.mapping.name]??'').trim();return k in row?String(row[k]).trim():m});
+const link=(i,c)=>c==='wa'?'https://wa.me/'+i.phone+'?text='+encodeURIComponent(fill(val('waMsg'),i.data)):'mailto:'+i.email+'?subject='+encodeURIComponent(fill(val('subj'),i.data))+'&body='+encodeURIComponent(fill(val('body'),i.data));
+const opts=v=>'<option value="">(none)</option>'+st.cols.map(c=>`<option${c===v?' selected':''}>${esc(c)}</option>`).join('');
+const vars=()=>$('vars')?[...$('vars').querySelectorAll('select')].map(s=>s.value):[];
+function drawVars(){if(!$('vars'))return;$('vars').innerHTML=varCols.map((c,i)=>`<div class="var"><b>{{${i+1}}}</b><select data-i="${i}" aria-label="Column for variable ${i+1}">${opts(c)}</select><button type="button" data-x="${i}" aria-label="Remove variable ${i+1}">×</button></div>`).join('')}
+if($('vars')){$('vars').onchange=()=>{varCols=vars();keep()};$('vars').onclick=e=>{const x=e.target.dataset.x;if(x!==undefined){varCols.splice(+x,1);drawVars();keep()}};$('addVar').onclick=()=>{varCols=vars();varCols.push('');drawVars()}}
+
+function tab(c){ch=c;for(const [id,k] of [['tWa','wa'],['tEm','em'],['tBo','both']])$(id).setAttribute('aria-selected',c===k);
+ $('waBox').hidden=!(c==='wa'||c==='both');$('emBox').hidden=!(c==='em'||c==='both');$('bothNote').hidden=c!=='both';
+ $('autoCtl').hidden=!anyAuto(c);$('nextBtn').hidden=!anyManual(c);$('testRow').hidden=c==='both'||!isAuto(c);
+ $('nextBtn').className=c==='em'?'pri':'wa';$('go').className=c==='em'?'pri':'wa';
+ const auto=chansOf(c).filter(isAuto).map(x=>x==='wa'?'WhatsApp':'email'),man=chansOf(c).filter(x=>!isAuto(x)).map(x=>x==='wa'?'WhatsApp':'email');
+ $('sendNote').textContent=c==='both'?
+   (man.length===0?'Start sending sends the WhatsApp message and the email to each doctor automatically, one doctor every few seconds.':
+    auto.length===0?'Your own WhatsApp and mail app need one tap each: each row has a WhatsApp button and an Email button. Add a Gmail App Password to .env and one tap will send both.':
+    `One tap per doctor: ${man.join(' and ')} opens for you to press Send, and the ${auto.join(' and ')} goes out automatically at the same moment. Start sending sends only the ${auto.join(' and ')} to everyone in one go.`)
+   :(!isAuto(c)?(c==='wa'?'Each tap opens the doctor\'s chat in your WhatsApp with the message typed in. Press Send there, then come back for the next one. Send 20–25 at a time.':'Each click opens a ready email in your mail app. Press Send there.'):'Messages go out automatically, one every few seconds. Already-sent contacts are skipped, so you can send in batches.');
+ $('testL').textContent=c==='wa'?'Send a test to your WhatsApp number':'Send a test to your email';$('testTo').placeholder=c==='wa'?'98100 12345':'you@example.com';refresh()}
+$('tWa').onclick=()=>tab('wa');$('tEm').onclick=()=>tab('em');$('tBo').onclick=()=>tab('both');
+
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append('file',f);
+ try{const j=await api('/api/upload',{method:'POST',body:fd});say(f.name+' uploaded');if(!saved.vars&&j.mapping.name)varCols=[j.mapping.name];await refresh(true)}catch(err){say(err.message)}};
+['cName','cPhone','cEmail','cc'].forEach(id=>$(id).onchange=async()=>{await post('/api/mapping',{mapping:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value},cc:$('cc').value});refresh()});
+function chipIns(box,ta){$(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$(ta),v='{'+b.dataset.c+'}',p=t.selectionStart;t.value=t.value.slice(0,p)+v+t.value.slice(t.selectionEnd);t.focus();keep();preview()}}
+chipIns('chips','body');if($('waChips'))chipIns('waChips','waMsg');
+['tpl','lang','subj','body','waMsg'].forEach(id=>{if($(id))$(id).oninput=()=>{keep();preview();draw()}});
+
+function preview(){const r=st.items.find(i=>i.phone||i.email);const d=r?r.data:{};const who=r?(r.name||'first contact'):'';
+ if($('waPv'))$('waPv').innerHTML=r?`<b>Preview for ${esc(who)}</b>${esc(fill(val('waMsg'),d))}`:'<b>Preview</b>Upload a sheet to see each doctor\'s message.';
+ $('emPv').innerHTML=r?`<b>Preview for ${esc(who)}</b><strong>${esc(fill(val('subj'),d))}</strong>\n\n${esc(fill(val('body'),d))}`:'<b>Preview</b>Upload a sheet to see each doctor\'s email.'}
+
+const cfg=()=>({channel:ch,template:val('tpl').trim(),lang:val('lang').trim()||'en',params:vars(),subject:val('subj'),body:val('body'),limit:+val('limit')||0});
+$('testBtn').onclick=async()=>{try{await post('/api/test',{...cfg(),to:$('testTo').value});say('Test sent. Check your '+(ch==='wa'?'WhatsApp':'inbox'))}catch(err){say(err.message)}};
+$('go').onclick=async()=>{try{await post('/api/send',cfg());say('Sending started');refresh()}catch(err){say(err.message)}};
+$('stop').onclick=async()=>{await post('/api/stop',{});say('Stopping after the current message')};
+$('retry').onclick=async()=>{await post('/api/retry',{channel:ch});say('Failed ones will be sent again on the next Start');refresh()};
+$('tb').onclick=async e=>{
+ const a=e.target.closest('a.open'),b=e.target.closest('button.now');
+ if(a){await post('/api/mark',{id:a.dataset.id,channel:a.dataset.ch,sent:true});
+   if(a.dataset.auto){try{const r=await post('/api/send_one',{...cfg(),id:a.dataset.id,channels:a.dataset.auto.split(',')});if(r.sent.length)say((r.sent.includes('em')?'Email':'WhatsApp')+' sent automatically')}catch(err){say(err.message)}}
+   refresh()}
+ if(b){b.disabled=true;try{await post('/api/send_one',{...cfg(),id:b.dataset.id,channels:b.dataset.auto.split(',')});say('Sent')}catch(err){say(err.message)}refresh()}};
+$('tb').onchange=async e=>{const c=e.target.closest('.chk');if(c){await post('/api/mark',{id:c.dataset.id,channel:ch,sent:c.checked});refresh()}};
+$('nextBtn').onclick=()=>{const a=[...$('tb').querySelectorAll('a.open')].find(x=>x.dataset.s==='0');if(a)a.click();else say('Everyone has been sent')};
+
+const pill=s=>`<span class="st ${esc((s||'pending').split(' ')[0])}">${esc(s||'pending')}</span>`;
+const isSent=s=>!!s&&s!=='failed';
+function rowSend(i){
+ const have=chansOf(ch).filter(c=>c==='wa'?i.phone:i.email);if(!have.length)return'';
+ const man=have.filter(c=>!isAuto(c)),auto=have.filter(c=>isAuto(c)&&!isSent(i[c+'_status']));
+ const lab={wa:'WhatsApp',em:'Email'};
+ if(!man.length)return auto.length?`<button type="button" class="now" data-id="${i.id}" data-auto="${auto.join(',')}">Send now</button>`:'';
+ const all=man.every(c=>isSent(i[c+'_status']));
+ const box=`<input class="chk" type="checkbox" data-id="${i.id}" aria-label="Mark ${esc(i.name)} as sent"${all?' checked':''}>`;
+ const btns=man.map((c,n)=>{const extra=n===0&&auto.length?' + '+auto.map(x=>lab[x]).join(' + '):'';
+   return `<a class="open${c==='em'?' em':''}" data-id="${i.id}" data-ch="${c}" data-auto="${n===0?auto.join(','):''}" data-s="${isSent(i[c+'_status'])?1:0}" href="${esc(link(i,c))}" target="_blank" rel="noopener">${lab[c]+extra}</a>`}).join(' ');
+ return `<span style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap">${box}${btns}</span>`;
+}
+function draw(){
+ if(ch==='both'){$('thead').innerHTML='<tr><th>Name</th><th>WhatsApp number</th><th>Email</th><th>Status</th><th>Send</th></tr>';
+  $('tb').innerHTML=st.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.phone?'+'+esc(i.phone):'<span class="note">none</span>'}</td><td>${i.email?esc(i.email):'<span class="note">none</span>'}</td><td><div class="sub2">${i.phone||i.email?pill(i.status||'pending'):pill('skipped')}${i.phone?`<small>WhatsApp: ${esc(i.wa_status||'pending')}</small>`:''}${i.email?`<small>Email: ${esc(i.em_status||'pending')}</small>`:''}${i.error?`<small class="err">${esc(i.error)}</small>`:''}</div></td><td>${rowSend(i)}</td></tr>`).join('');return}
+ $('thead').innerHTML=`<tr><th>Name</th><th>${ch==='wa'?'WhatsApp number':'Email'}</th><th>Status</th><th>${isAuto(ch)?'Details':'Send'}</th></tr>`;
+ $('tb').innerHTML=st.items.map(i=>{const to=ch==='wa'?i.phone:i.email,shown=ch==='wa'&&to?'+'+to:to,s=i.status||(to?'pending':'skipped');
+  return `<tr><td>${esc(i.name)}</td><td>${to?esc(shown):'<span class="note">missing or invalid</span>'}</td><td>${pill(s)}</td><td>${isAuto(ch)?`<span class="err">${esc(i.error||'')}</span>`:rowSend(i)}</td></tr>`}).join('');
+}
+async function refresh(first){
+ try{st=await api('/api/state?channel='+ch)}catch(e){return}
+ const has=st.items.length>0;$('mapBox').hidden=!has;
+ if(has&&(first||!$('cName').options.length)){$('cName').innerHTML=opts(st.mapping.name);$('cPhone').innerHTML=opts(st.mapping.phone);$('cEmail').innerHTML=opts(st.mapping.email);
+  const chips=st.cols.map(c=>`<button type="button" data-c="${esc(c)}">{${esc(c)}}</button>`).join('');$('chips').innerHTML=chips;if($('waChips'))$('waChips').innerHTML=chips;drawVars()}
+ $('fileNote').textContent=has?`${st.file}: ${st.totals.rows} rows · ${st.totals.wa} valid WhatsApp numbers · ${st.totals.email} valid emails`:'';
+ const reach=ch==='wa'?st.totals.wa:ch==='em'?st.totals.email:st.totals.both,k=st.counts,done=(k.sent||0)+(k.delivered||0)+(k.read||0);
+ $('sRows').textContent=st.totals.rows;$('sTo').textContent=reach;$('sToL').textContent=ch==='wa'?'WhatsApp numbers':ch==='em'?'emails':'reachable doctors';$('sDone').textContent=done;$('sFail').textContent=k.failed||0;
+ $('pText').textContent=has?`${done} of ${reach} sent${ch==='both'&&k['partly sent']?` · ${k['partly sent']} partly`:''}${st.running?' · sending…':''}`:'Upload a sheet to start';
+ $('pBar').style.width=reach?Math.min(100,done/reach*100)+'%':'0';$('go').disabled=st.running||!has;$('nextBtn').disabled=!has;
+ draw();preview();
+}
+if(!varCols.length)varCols=[''];
+tab('wa');refresh(true);setInterval(refresh,3000);
+}
+</script>{% endraw %}
+</body>
+</html>
